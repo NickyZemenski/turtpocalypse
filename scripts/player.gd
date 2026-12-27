@@ -47,6 +47,10 @@ func update_animation() -> void:
 
 
 
+func pick_up_element(element: Element) -> void:
+	$gunPivot/Gun.set_element(element)
+
+
 func take_dmg(amount: int) -> void:
 	hp -= amount
 	print("Dmg taken")

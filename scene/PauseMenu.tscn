@@ -135,6 +135,12 @@ custom_minimum_size = Vector2(320, 76)
 layout_mode = 2
 text = "Main menu"
 
+[node name="QuitToDesktop" type="Button" parent="Menu/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(320, 76)
+layout_mode = 2
+text = "Quit to desktop"
+
 [connection signal="pressed" from="Menu/CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Menu/CenterContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="Menu/CenterContainer/VBoxContainer/QuitToMenu" to="." method="_on_quit_to_menu_pressed"]
+[connection signal="pressed" from="Menu/CenterContainer/VBoxContainer/QuitToDesktop" to="." method="_on_quit_to_desktop_pressed"]
