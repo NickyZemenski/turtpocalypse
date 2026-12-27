@@ -5,9 +5,23 @@
 [ext_resource type="PackedScene" uid="uid://cp03stb5yawnt" path="res://scene/Enemy.tscn" id="3_ud66n"]
 [ext_resource type="Texture2D" uid="uid://dwvwvkitn8w43" path="res://assets/hud/health_full.png" id="4_6fdoo"]
 [ext_resource type="PackedScene" uid="uid://yc71le2vxud6" path="res://scene/Crosshair.tscn" id="5_2gnev"]
+[ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="6_spawn"]
+[ext_resource type="Script" path="res://scripts/xp_system.gd" id="6_xpsys"]
+[ext_resource type="PackedScene" path="res://scene/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="Texture2D" uid="uid://b4v8rtj4n2pkr" path="res://assets/main_game/backgrounds/desert_golden_dunes.png" id="8_desert"]
 
 [node name="MainGame" type="Node2D" unique_id=1867307061]
 script = ExtResource("1_6fdoo")
+
+[node name="Background" type="Parallax2D" parent="."]
+z_index = -10
+repeat_size = Vector2(2560, 2560)
+repeat_times = 3
+
+[node name="Ground" type="Sprite2D" parent="Background"]
+scale = Vector2(5, 5)
+texture = ExtResource("8_desert")
+centered = false
 
 [node name="Player" parent="." unique_id=46295907 instance=ExtResource("1_ud66n")]
 position = Vector2(-132, -19)
@@ -21,6 +35,9 @@ position = Vector2(251, 21)
 wait_time = 60.0
 one_shot = true
 autostart = true
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("6_spawn")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=172256509]
 
@@ -55,7 +72,7 @@ layout_mode = 2
 [node name="XPBar" type="ProgressBar" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=1865885677]
 custom_minimum_size = Vector2(150, 20)
 layout_mode = 2
-value = 50.0
+value = 0.0
 show_percentage = false
 
 [node name="XPLabel" type="Label" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=1257739524]
@@ -66,5 +83,10 @@ position = Vector2(216, 227)
 
 [node name="Enemy3" parent="." unique_id=350881155 instance=ExtResource("3_ud66n")]
 position = Vector2(367, -135)
+
+[node name="XPSystem" type="Node" parent="."]
+script = ExtResource("6_xpsys")
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

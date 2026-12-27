@@ -3,6 +3,7 @@ extends Node2D
 @export var bullet_scene: PackedScene
 @onready var muzzle = $Muzzle
 @onready var gun: AnimatedSprite2D = $AnimatedSprite2D
+@onready var shoot_sound: AudioStreamPlayer = $ShootSound
 
 var fireRate = 0.2
 var shootTimer = 0.0
@@ -25,6 +26,11 @@ func _process(delta: float) -> void:
 		shootTimer = fireRate
 
 func shoot():
+	# stop() first so a new shot restarts the animation from its first frame
+	gun.stop()
+	gun.play("shoot")
+	shoot_sound.play()
+
 	var bullet = bullet_scene.instantiate()
 	bullet.global_position = muzzle.global_position
 	bullet.direction = (
@@ -32,3 +38,7 @@ func shoot():
 	).normalized()
 	
 	get_tree().current_scene.add_child(bullet)
+
+
+func _on_gun_animation_finished() -> void:
+	gun.play("idle")

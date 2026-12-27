@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1p5wgci5nmuh"
-path="res://.godot/imported/enemy_slime.png-d3fb6f1ba476508734577de2abe190c1.ctex"
+uid="uid://bg5wtu8npuede"
+path="res://.godot/imported/Player.png-90bceeb7a0e3a6e264a5367369a4f679.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemy_slime.png"
-dest_files=["res://.godot/imported/enemy_slime.png-d3fb6f1ba476508734577de2abe190c1.ctex"]
+source_file="res://assets/main_game/Player.png"
+dest_files=["res://.godot/imported/Player.png-90bceeb7a0e3a6e264a5367369a4f679.ctex"]
 
 [params]
 

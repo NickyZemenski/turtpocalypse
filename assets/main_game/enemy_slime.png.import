@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl0wf6nhdb68o"
-path="res://.godot/imported/gun_pistol.png-666f6936202a0001852ba5f9851d01dc.ctex"
+uid="uid://c1p5wgci5nmuh"
+path="res://.godot/imported/enemy_slime.png-e2d52d4c79d854817ba7aed4e30c59c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gun_pistol.png"
-dest_files=["res://.godot/imported/gun_pistol.png-666f6936202a0001852ba5f9851d01dc.ctex"]
+source_file="res://assets/main_game/enemy_slime.png"
+dest_files=["res://.godot/imported/enemy_slime.png-e2d52d4c79d854817ba7aed4e30c59c7.ctex"]
 
 [params]
 

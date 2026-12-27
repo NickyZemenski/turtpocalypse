@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b05c6lrhsfjdu"
-path="res://.godot/imported/pew.png-e11d909dbed3175dca484f362870578b.ctex"
+uid="uid://qgvfnpdoxtjj"
+path="res://.godot/imported/desert_dusk.png-759b0092dfba6d8ca479f357f9e4bddf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pew.png"
-dest_files=["res://.godot/imported/pew.png-e11d909dbed3175dca484f362870578b.ctex"]
+source_file="res://assets/main_game/backgrounds/desert_dusk.png"
+dest_files=["res://.godot/imported/desert_dusk.png-759b0092dfba6d8ca479f357f9e4bddf.ctex"]
 
 [params]
 

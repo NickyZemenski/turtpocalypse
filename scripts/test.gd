@@ -50,10 +50,11 @@ func _process(delta: float) -> void:
 
 
 func _on_timer_timeout() -> void:
-	get_tree().change_scene_to_file("res://scene/GameOver.tscn")
+	get_tree().change_scene_to_file("res://scene/WinScreen.tscn")
 
 func _on_player_died() -> void:
-	get_tree().change_scene_to_file("res://scene/GameOver.tscn")
+	# Deferred because this runs inside a physics callback, and several slimes can hit at once
+	get_tree().change_scene_to_file.call_deferred("res://scene/GameOver.tscn")
 
 func update_hearts(current_hp):
 	for i in range(hearts.size()):

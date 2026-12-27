@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bunimxnj67bte"
-path="res://.godot/imported/placeholder crosshair.png-9869f08bdac45a2b82593a981ed9a6ee.ctex"
+uid="uid://byqwvvv8j3tp"
+path="res://.godot/imported/desert_cracked_earth.png-25151109b73de3585ce4e207b804a749.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder crosshair.png"
-dest_files=["res://.godot/imported/placeholder crosshair.png-9869f08bdac45a2b82593a981ed9a6ee.ctex"]
+source_file="res://assets/main_game/backgrounds/desert_cracked_earth.png"
+dest_files=["res://.godot/imported/desert_cracked_earth.png-25151109b73de3585ce4e207b804a749.ctex"]
 
 [params]
 
