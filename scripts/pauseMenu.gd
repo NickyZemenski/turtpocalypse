@@ -45,3 +45,7 @@ func _on_restart_pressed() -> void:
 
 func _on_quit_to_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/MainMenu.tscn")
+
+
+func _on_quit_to_desktop_pressed() -> void:
+	get_tree().quit()
