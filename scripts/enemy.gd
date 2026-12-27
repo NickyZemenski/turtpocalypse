@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal killed
+
 
 @onready var player =$"../Player"
 @onready var sprite = $Character
@@ -7,6 +9,7 @@ extends CharacterBody2D
 @export var separationStrength := 50.0
 
 var speed :float = 150
+var hp = 3
 var isMoving = true
 var moveDelay = 0.0
 
@@ -50,6 +53,18 @@ func applyKnockback(from_position: Vector2):
 	knockbackDir = (global_position - from_position).normalized()
 	knockbackTime = 0.25    
 	isMoving = false
+
+func take_dmg(amount: int) -> void:
+	# already dead, waiting to be removed
+	if hp <= 0:
+		return
+	
+	hp -= amount
+	
+	if hp <= 0:
+		killed.emit()
+		queue_free()
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 	#if isMoving:
