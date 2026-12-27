@@ -7,9 +7,9 @@ signal leveled_up(new_level)
 
 # Tune these in the Inspector: open MainGame.tscn and click XPSystem.
 @export var xp_per_kill := 10
-@export var xp_for_first_level := 30
+@export var xp_for_first_level := 100
 # Extra XP needed for each level after the first
-@export var extra_xp_per_level := 20
+@export var extra_xp_per_level := 0
 
 # Level-up reward: the next gun from the Weapons list in Gun.tscn.
 # After the last gun, each level makes it fire faster instead (a placeholder guess).
