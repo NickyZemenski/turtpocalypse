@@ -30,5 +30,7 @@ damage = 1
 bullet_speed = 800.0
 bullets_per_shot = 6
 spread = 25.0
+element_pitch = 0.78
+element_volume_db = 3.2
 sprite_offset = Vector2(-7, 0)
 muzzle_position = Vector2(-43, -6)

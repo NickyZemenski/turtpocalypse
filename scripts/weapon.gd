@@ -24,6 +24,12 @@ extends Resource
 ## Total angle in degrees. One bullet goes somewhere random inside it, several are fanned out across it.
 @export var spread := 0.0
 
+@export_group("Element Sound")
+## Pitch of the element sounds on this gun. Lower is deeper.
+@export var element_pitch := 1.0
+## Loudness of the element sounds on this gun, in decibels. 0 is normal.
+@export var element_volume_db := 0.0
+
 @export_group("Placement")
 ## Moves the picture so the player holds the gun in the right spot.
 @export var sprite_offset := Vector2.ZERO

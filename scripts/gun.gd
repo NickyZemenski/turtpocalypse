@@ -11,6 +11,7 @@ extends Node2D
 @onready var muzzle = $AnimatedSprite2D/Muzzle
 @onready var flash: AnimatedSprite2D = $AnimatedSprite2D/Muzzle/Flash
 @onready var shoot_sound: AudioStreamPlayer = $ShootSound
+@onready var element_sound: AudioStreamPlayer = $ElementSound
 
 var weapon
 var weaponIndex = 0
@@ -53,6 +54,7 @@ func equip(index: int) -> void:
 	muzzle.position = weapon.muzzle_position
 	shoot_sound.stream = weapon.shoot_sound
 	update_flash()
+	update_element_sound()
 	set_fire_rate(weapon.fire_rate)
 	gun.play("idle")
 
@@ -63,6 +65,7 @@ func set_element(new_element: Element) -> void:
 	element = new_element
 	elementTimer = element.duration if element else 0.0
 	update_flash()
+	update_element_sound()
 
 
 # Start of the element's animation names for this gun, such as "pistol"
@@ -87,6 +90,14 @@ func update_flash() -> void:
 	flash.offset.x = flash.sprite_frames.get_frame_texture(flash.animation, 0).get_width() / 2.0
 
 
+# The same element sounds heavier on a big gun and lighter on a small one
+func update_element_sound() -> void:
+	if has_element_shots():
+		element_sound.stream = element.shoot_sound
+		element_sound.pitch_scale = weapon.element_pitch
+		element_sound.volume_db = weapon.element_volume_db
+
+
 # Switches to the next gun. Returns false when the player already has the last one.
 func upgrade() -> bool:
 	if weaponIndex + 1 >= weapons.size():
@@ -107,7 +118,10 @@ func shoot():
 	# stop() first so a new shot restarts the animation from its first frame
 	gun.stop()
 	gun.play("shoot")
-	shoot_sound.play()
+	if has_element_shots():
+		element_sound.play()
+	else:
+		shoot_sound.play()
 	flash.show()
 	flash.stop()
 	flash.play()
