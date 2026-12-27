@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cp03stb5yawnt" path="res://scene/Enemy.tscn" id="3_ud66n"]
 [ext_resource type="Texture2D" uid="uid://dwvwvkitn8w43" path="res://assets/hud/health_full.png" id="4_6fdoo"]
 [ext_resource type="PackedScene" uid="uid://yc71le2vxud6" path="res://scene/Crosshair.tscn" id="5_2gnev"]
+[ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="6_spawn"]
 
 [node name="MainGame" type="Node2D" unique_id=1867307061]
 script = ExtResource("1_6fdoo")
@@ -21,6 +22,9 @@ position = Vector2(251, 21)
 wait_time = 60.0
 one_shot = true
 autostart = true
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("6_spawn")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=172256509]
 
