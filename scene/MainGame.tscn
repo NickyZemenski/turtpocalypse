@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dwvwvkitn8w43" path="res://assets/hud/health_full.png" id="4_6fdoo"]
 [ext_resource type="PackedScene" uid="uid://yc71le2vxud6" path="res://scene/Crosshair.tscn" id="5_2gnev"]
 [ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="6_spawn"]
+[ext_resource type="Script" path="res://scripts/xp_system.gd" id="6_xpsys"]
 
 [node name="MainGame" type="Node2D" unique_id=1867307061]
 script = ExtResource("1_6fdoo")
@@ -59,7 +60,7 @@ layout_mode = 2
 [node name="XPBar" type="ProgressBar" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=1865885677]
 custom_minimum_size = Vector2(150, 20)
 layout_mode = 2
-value = 50.0
+value = 0.0
 show_percentage = false
 
 [node name="XPLabel" type="Label" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=1257739524]
@@ -70,5 +71,8 @@ position = Vector2(216, 227)
 
 [node name="Enemy3" parent="." unique_id=350881155 instance=ExtResource("3_ud66n")]
 position = Vector2(367, -135)
+
+[node name="XPSystem" type="Node" parent="."]
+script = ExtResource("6_xpsys")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
