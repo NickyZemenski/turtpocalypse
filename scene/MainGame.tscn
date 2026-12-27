@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://yc71le2vxud6" path="res://scene/Crosshair.tscn" id="5_2gnev"]
 [ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="6_spawn"]
 [ext_resource type="Script" path="res://scripts/xp_system.gd" id="6_xpsys"]
+[ext_resource type="PackedScene" path="res://scene/PauseMenu.tscn" id="7_pause"]
 
 [node name="MainGame" type="Node2D" unique_id=1867307061]
 script = ExtResource("1_6fdoo")
@@ -74,5 +75,7 @@ position = Vector2(367, -135)
 
 [node name="XPSystem" type="Node" parent="."]
 script = ExtResource("6_xpsys")
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
