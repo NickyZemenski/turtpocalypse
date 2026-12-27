@@ -8,9 +8,20 @@
 [ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="6_spawn"]
 [ext_resource type="Script" path="res://scripts/xp_system.gd" id="6_xpsys"]
 [ext_resource type="PackedScene" path="res://scene/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="Texture2D" uid="uid://b4v8rtj4n2pkr" path="res://assets/main_game/backgrounds/desert_golden_dunes.png" id="8_desert"]
 
 [node name="MainGame" type="Node2D" unique_id=1867307061]
 script = ExtResource("1_6fdoo")
+
+[node name="Background" type="Parallax2D" parent="."]
+z_index = -10
+repeat_size = Vector2(2560, 2560)
+repeat_times = 3
+
+[node name="Ground" type="Sprite2D" parent="Background"]
+scale = Vector2(5, 5)
+texture = ExtResource("8_desert")
+centered = false
 
 [node name="Player" parent="." unique_id=46295907 instance=ExtResource("1_ud66n")]
 position = Vector2(-132, -19)
