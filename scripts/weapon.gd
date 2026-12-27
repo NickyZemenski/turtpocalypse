@@ -7,6 +7,8 @@ extends Resource
 @export var name := ""
 ## The gun's pictures. Needs an "idle" and a "shoot" animation.
 @export var sprite_frames: SpriteFrames
+## Played on every shot. Holds a few takes of the same gun, so repeated shots do not sound identical.
+@export var shoot_sound: AudioStream
 
 @export_group("Shooting")
 ## Seconds between shots. Lower is faster.

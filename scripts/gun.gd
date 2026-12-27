@@ -40,6 +40,7 @@ func equip(index: int) -> void:
 	gun.sprite_frames = weapon.sprite_frames
 	gun.offset = weapon.sprite_offset
 	muzzle.position = weapon.muzzle_position
+	shoot_sound.stream = weapon.shoot_sound
 	set_fire_rate(weapon.fire_rate)
 	gun.play("idle")
 

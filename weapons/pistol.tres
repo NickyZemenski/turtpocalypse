@@ -2,11 +2,25 @@
 
 [ext_resource type="Script" path="res://scripts/weapon.gd" id="1_weapon"]
 [ext_resource type="SpriteFrames" path="res://assets/gun/pistol/frames.tres" id="2_frames"]
+[ext_resource type="AudioStream" uid="uid://dylcdqntu1m07" path="res://assets/gun/sounds/shoot_1.wav" id="3_shoot1"]
+[ext_resource type="AudioStream" uid="uid://b8ttojnx2m1gm" path="res://assets/gun/sounds/shoot_2.wav" id="4_shoot2"]
+[ext_resource type="AudioStream" uid="uid://bfyxysruddy07" path="res://assets/gun/sounds/shoot_3.wav" id="5_shoot3"]
+[ext_resource type="AudioStream" uid="uid://5ck2trl8g5sl" path="res://assets/gun/sounds/shoot_4.wav" id="6_shoot4"]
+
+[sub_resource type="AudioStreamRandomizer" id="shoot_sound"]
+random_pitch = 1.05
+random_volume_offset_db = 0.5
+streams_count = 4
+stream_0/stream = ExtResource("3_shoot1")
+stream_1/stream = ExtResource("4_shoot2")
+stream_2/stream = ExtResource("5_shoot3")
+stream_3/stream = ExtResource("6_shoot4")
 
 [resource]
 script = ExtResource("1_weapon")
 name = "Pistol"
 sprite_frames = ExtResource("2_frames")
+shoot_sound = SubResource("shoot_sound")
 fire_rate = 0.2
 damage = 1
 bullet_speed = 800.0
