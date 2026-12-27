@@ -1,6 +1,8 @@
 extends Node2D
 
 @export var bullet_scene: PackedScene
+## Used instead of the normal bullet while the gun has an element.
+@export var element_bullet_scene: PackedScene
 ## The guns in upgrade order. The player starts with the first one.
 @export var weapons: Array[Resource] = []
 
@@ -14,6 +16,9 @@ var weapon
 var weaponIndex = 0
 var fireRate = 0.2
 var shootTimer = 0.0
+# The element from the last pickup, or null for normal bullets
+var element: Element
+var elementTimer = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,6 +31,11 @@ func _process(delta: float) -> void:
 	
 	# Keep the gun upright when aiming left
 	gun.scale.y = -1.0 if mousePos.x < get_parent().global_position.x else 1.0
+	
+	if element and element.duration > 0:
+		elementTimer -= delta
+		if elementTimer <= 0:
+			set_element(null)
 	
 	shootTimer -= delta
 	
@@ -42,12 +52,39 @@ func equip(index: int) -> void:
 	gun.offset = weapon.sprite_offset
 	muzzle.position = weapon.muzzle_position
 	shoot_sound.stream = weapon.shoot_sound
-	flash.hide()
-	flash.sprite_frames = weapon.muzzle_flash
-	# Start the flash at the muzzle instead of centering it there
-	flash.offset.x = weapon.muzzle_flash.get_frame_texture("default", 0).get_width() / 2.0
+	update_flash()
 	set_fire_rate(weapon.fire_rate)
 	gun.play("idle")
+
+
+# Gives the gun an element until its time runs out. The element stays when the gun is upgraded.
+# Picking up another one replaces it and starts the time again. null goes back to normal bullets.
+func set_element(new_element: Element) -> void:
+	element = new_element
+	elementTimer = element.duration if element else 0.0
+	update_flash()
+
+
+# Start of the element's animation names for this gun, such as "pistol"
+func element_gun_name() -> String:
+	return weapon.name.to_lower()
+
+
+func has_element_shots() -> bool:
+	return element != null and element.frames.has_animation(element_gun_name() + "_shot")
+
+
+func update_flash() -> void:
+	flash.hide()
+	flash.stop()
+	if has_element_shots():
+		flash.sprite_frames = element.frames
+		flash.animation = element_gun_name() + "_flash"
+	else:
+		flash.sprite_frames = weapon.muzzle_flash
+		flash.animation = "default"
+	# Start the flash at the muzzle instead of centering it there
+	flash.offset.x = flash.sprite_frames.get_frame_texture(flash.animation, 0).get_width() / 2.0
 
 
 # Switches to the next gun. Returns false when the player already has the last one.
@@ -73,7 +110,7 @@ func shoot():
 	shoot_sound.play()
 	flash.show()
 	flash.stop()
-	flash.play("default")
+	flash.play()
 
 	var direction = aim_direction()
 	var start = bullet_start()
@@ -83,12 +120,19 @@ func shoot():
 		if weapon.bullets_per_shot > 1:
 			angle = float(i) / (weapon.bullets_per_shot - 1) - 0.5
 		
-		var bullet = bullet_scene.instantiate()
+		var bullet
+		if has_element_shots():
+			bullet = element_bullet_scene.instantiate()
+			bullet.element = element
+			bullet.gun_name = element_gun_name()
+			bullet.damage = weapon.damage + element.bonus_damage
+		else:
+			bullet = bullet_scene.instantiate()
+			bullet.damage = weapon.damage
+			bullet.texture = weapon.bullet_texture
 		bullet.global_position = start
 		bullet.direction = direction.rotated(deg_to_rad(weapon.spread * angle))
 		bullet.speed = weapon.bullet_speed
-		bullet.damage = weapon.damage
-		bullet.texture = weapon.bullet_texture
 		get_tree().current_scene.add_child(bullet)
 
 

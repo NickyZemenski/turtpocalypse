@@ -9,6 +9,13 @@
 [ext_resource type="Script" path="res://scripts/xp_system.gd" id="6_xpsys"]
 [ext_resource type="PackedScene" path="res://scene/PauseMenu.tscn" id="7_pause"]
 [ext_resource type="Texture2D" uid="uid://b4v8rtj4n2pkr" path="res://assets/main_game/backgrounds/desert_golden_dunes.png" id="8_desert"]
+[ext_resource type="Script" path="res://scripts/element_drops.gd" id="9_drops"]
+[ext_resource type="Script" path="res://scripts/element.gd" id="10_element"]
+[ext_resource type="PackedScene" path="res://scene/ElementPickup.tscn" id="11_pickup"]
+[ext_resource type="Resource" path="res://elements/fire.tres" id="12_fire"]
+[ext_resource type="Resource" path="res://elements/electric.tres" id="13_electric"]
+[ext_resource type="Resource" path="res://elements/arcane.tres" id="14_arcane"]
+[ext_resource type="Script" path="res://scripts/element_label.gd" id="15_ellabel"]
 
 [node name="MainGame" type="Node2D" unique_id=1867307061]
 script = ExtResource("1_6fdoo")
@@ -78,6 +85,12 @@ show_percentage = false
 [node name="XPLabel" type="Label" parent="HUD/VBoxContainer/HBoxContainer2" unique_id=1257739524]
 layout_mode = 2
 
+[node name="ElementLabel" type="Label" parent="HUD/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+script = ExtResource("15_ellabel")
+
 [node name="Enemy2" parent="." unique_id=117482738 instance=ExtResource("3_ud66n")]
 position = Vector2(216, 227)
 
@@ -86,6 +99,11 @@ position = Vector2(367, -135)
 
 [node name="XPSystem" type="Node" parent="."]
 script = ExtResource("6_xpsys")
+
+[node name="ElementDrops" type="Node" parent="."]
+script = ExtResource("9_drops")
+pickup_scene = ExtResource("11_pickup")
+elements = Array[ExtResource("10_element")]([ExtResource("12_fire"), ExtResource("13_electric"), ExtResource("14_arcane")])
 
 [node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
 

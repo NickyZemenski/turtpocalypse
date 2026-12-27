@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Element" format=3]
+
+[ext_resource type="Script" path="res://scripts/element.gd" id="1_element"]
+[ext_resource type="SpriteFrames" path="res://assets/elements/electric_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_element")
+name = "Electric"
+frames = ExtResource("2_frames")
+color = Color(0.49, 0.94, 1, 1)
+duration = 10.0
+bonus_damage = 1

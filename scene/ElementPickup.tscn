@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/element_pickup.gd" id="1_pickup"]
+[ext_resource type="SpriteFrames" path="res://assets/elements/fire_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 28.0
+
+[node name="ElementPickup" type="Area2D"]
+z_index = 3
+collision_layer = 0
+script = ExtResource("1_pickup")
+
+[node name="Icon" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"icon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
