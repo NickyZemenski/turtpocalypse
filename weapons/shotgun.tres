@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon.gd" id="1_weapon"]
+[ext_resource type="SpriteFrames" path="res://assets/gun/shotgun/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_weapon")
+name = "Shotgun"
+sprite_frames = ExtResource("2_frames")
+fire_rate = 0.45
+damage = 1
+bullet_speed = 800.0
+bullets_per_shot = 6
+spread = 25.0
+sprite_offset = Vector2(-7, 0)
+muzzle_position = Vector2(-43, -6)

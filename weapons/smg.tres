@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon.gd" id="1_weapon"]
+[ext_resource type="SpriteFrames" path="res://assets/gun/smg/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_weapon")
+name = "SMG"
+sprite_frames = ExtResource("2_frames")
+fire_rate = 0.1
+damage = 1
+bullet_speed = 800.0
+bullets_per_shot = 1
+spread = 8.0
+sprite_offset = Vector2(3, 0)
+muzzle_position = Vector2(-16, -8)

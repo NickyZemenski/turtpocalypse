@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon.gd" id="1_weapon"]
+[ext_resource type="SpriteFrames" path="res://assets/gun/rifle/frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_weapon")
+name = "Rifle"
+sprite_frames = ExtResource("2_frames")
+fire_rate = 0.18
+damage = 3
+bullet_speed = 1400.0
+bullets_per_shot = 1
+spread = 0.0
+sprite_offset = Vector2(-4, -1)
+muzzle_position = Vector2(-45, -7.5)
