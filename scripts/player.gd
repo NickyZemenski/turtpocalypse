@@ -32,6 +32,18 @@ func _physics_process(delta: float) -> void:
 	var mousePos = get_global_mouse_position()
 
 	player.flip_h = mousePos.x < global_position.x
+	update_animation()
+
+
+func update_animation() -> void:
+	if velocity == Vector2.ZERO:
+		player.play("Idle")
+		return
+	
+	# Play the run in reverse when backing away from the mouse, so the feet match the movement
+	var facing = -1.0 if player.flip_h else 1.0
+	var backwards = velocity.x * facing < 0
+	player.play("Run", -1.0 if backwards else 1.0)
 
 
 

@@ -4,6 +4,39 @@
 [ext_resource type="Texture2D" uid="uid://bg5wtu8npuede" path="res://assets/main_game/Player.png" id="2_waelg"]
 [ext_resource type="Script" uid="uid://md5fy6hv34i8" path="res://scripts/gunPivot.gd" id="3_waelg"]
 [ext_resource type="PackedScene" uid="uid://da5a0fycoley1" path="res://scene/Gun.tscn" id="3_y30ri"]
+[ext_resource type="Texture2D" uid="uid://d2rxs7uyewp66" path="res://assets/main_game/player_run.png" id="5_run"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run0"]
+atlas = ExtResource("5_run")
+region = Rect2(0, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run1"]
+atlas = ExtResource("5_run")
+region = Rect2(30, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run2"]
+atlas = ExtResource("5_run")
+region = Rect2(60, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run3"]
+atlas = ExtResource("5_run")
+region = Rect2(90, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run4"]
+atlas = ExtResource("5_run")
+region = Rect2(120, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run5"]
+atlas = ExtResource("5_run")
+region = Rect2(150, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run6"]
+atlas = ExtResource("5_run")
+region = Rect2(180, 0, 30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run7"]
+atlas = ExtResource("5_run")
+region = Rect2(210, 0, 30, 29)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3x35j"]
 animations = [{
@@ -14,6 +47,35 @@ animations = [{
 "loop": true,
 "name": &"Idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run7")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 16.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k8rrn"]
