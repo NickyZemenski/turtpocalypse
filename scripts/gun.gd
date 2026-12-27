@@ -7,6 +7,7 @@ extends Node2D
 @onready var gun: AnimatedSprite2D = $AnimatedSprite2D
 # Child of the sprite, so it flips together with it
 @onready var muzzle = $AnimatedSprite2D/Muzzle
+@onready var flash: AnimatedSprite2D = $AnimatedSprite2D/Muzzle/Flash
 @onready var shoot_sound: AudioStreamPlayer = $ShootSound
 
 var weapon
@@ -41,6 +42,10 @@ func equip(index: int) -> void:
 	gun.offset = weapon.sprite_offset
 	muzzle.position = weapon.muzzle_position
 	shoot_sound.stream = weapon.shoot_sound
+	flash.hide()
+	flash.sprite_frames = weapon.muzzle_flash
+	# Start the flash at the muzzle instead of centering it there
+	flash.offset.x = weapon.muzzle_flash.get_frame_texture("default", 0).get_width() / 2.0
 	set_fire_rate(weapon.fire_rate)
 	gun.play("idle")
 
@@ -66,6 +71,9 @@ func shoot():
 	gun.stop()
 	gun.play("shoot")
 	shoot_sound.play()
+	flash.show()
+	flash.stop()
+	flash.play("default")
 
 	var direction = aim_direction()
 	var start = bullet_start()
@@ -80,6 +88,7 @@ func shoot():
 		bullet.direction = direction.rotated(deg_to_rad(weapon.spread * angle))
 		bullet.speed = weapon.bullet_speed
 		bullet.damage = weapon.damage
+		bullet.texture = weapon.bullet_texture
 		get_tree().current_scene.add_child(bullet)
 
 

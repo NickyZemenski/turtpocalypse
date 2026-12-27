@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://b8ttojnx2m1gm" path="res://assets/gun/sounds/shoot_2.wav" id="4_shoot2"]
 [ext_resource type="AudioStream" uid="uid://bfyxysruddy07" path="res://assets/gun/sounds/shoot_3.wav" id="5_shoot3"]
 [ext_resource type="AudioStream" uid="uid://5ck2trl8g5sl" path="res://assets/gun/sounds/shoot_4.wav" id="6_shoot4"]
+[ext_resource type="Texture2D" path="res://assets/gun/bullets/pistol.png" id="7_bullet"]
+[ext_resource type="SpriteFrames" path="res://assets/gun/muzzle_flash/small.tres" id="8_flash"]
 
 [sub_resource type="AudioStreamRandomizer" id="shoot_sound"]
 random_pitch = 1.05
@@ -21,6 +23,8 @@ script = ExtResource("1_weapon")
 name = "Pistol"
 sprite_frames = ExtResource("2_frames")
 shoot_sound = SubResource("shoot_sound")
+bullet_texture = ExtResource("7_bullet")
+muzzle_flash = ExtResource("8_flash")
 fire_rate = 0.2
 damage = 1
 bullet_speed = 800.0

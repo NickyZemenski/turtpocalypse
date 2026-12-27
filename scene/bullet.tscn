@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b05c6lrhsfjdu" path="res://assets/pew.png" id="1_qwydi"]
 [ext_resource type="Script" uid="uid://h1kx5s7chrta" path="res://scripts/bullet.gd" id="1_xw300"]
+[ext_resource type="PackedScene" path="res://scene/BulletHit.tscn" id="3_hit"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pew01"]
 radius = 4.0
@@ -9,6 +10,7 @@ radius = 4.0
 [node name="Bullet" type="Area2D" unique_id=773534918]
 position = Vector2(574, 329)
 script = ExtResource("1_xw300")
+hit_scene = ExtResource("3_hit")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1058099466]
 texture = ExtResource("1_qwydi")

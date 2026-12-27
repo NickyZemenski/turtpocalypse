@@ -9,6 +9,10 @@ extends Resource
 @export var sprite_frames: SpriteFrames
 ## Played on every shot. Holds a few takes of the same gun, so repeated shots do not sound identical.
 @export var shoot_sound: AudioStream
+## The bullet's picture, drawn flying to the right.
+@export var bullet_texture: Texture2D
+## Played at the muzzle on every shot. Needs a "default" animation that does not loop, drawn pointing right.
+@export var muzzle_flash: SpriteFrames
 
 @export_group("Shooting")
 ## Seconds between shots. Lower is faster.
