@@ -11,7 +11,8 @@ signal leveled_up(new_level)
 # Extra XP needed for each level after the first
 @export var extra_xp_per_level := 20
 
-# Level-up reward (a placeholder guess): the gun fires faster.
+# Level-up reward: the next gun from the Weapons list in Gun.tscn.
+# After the last gun, each level makes it fire faster instead (a placeholder guess).
 # 0.9 means 10% less time between shots per level.
 @export var fire_rate_multiplier := 0.9
 # The time between shots never goes below this
@@ -20,9 +21,6 @@ signal leveled_up(new_level)
 @onready var xp_bar: ProgressBar = $"../HUD/VBoxContainer/HBoxContainer2/XPBar"
 @onready var xp_label: Label = $"../HUD/VBoxContainer/HBoxContainer2/XPLabel"
 @onready var gun = $"../Player/gunPivot/Gun"
-
-@onready var gun_sprite: AnimatedSprite2D = gun.get_node("AnimatedSprite2D")
-@onready var start_fire_rate: float = gun.fireRate
 
 var level := 1
 var xp := 0
@@ -62,9 +60,8 @@ func add_xp(amount: int) -> void:
 
 
 func apply_reward() -> void:
-	gun.fireRate = maxf(min_fire_rate, gun.fireRate * fire_rate_multiplier)
-	# Speed the shoot animation up to match, so it still finishes between shots
-	gun_sprite.speed_scale = start_fire_rate / gun.fireRate
+	if not gun.upgrade():
+		gun.set_fire_rate(maxf(min_fire_rate, gun.fireRate * fire_rate_multiplier))
 
 
 func update_bar() -> void:
