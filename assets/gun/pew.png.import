@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bunimxnj67bte"
-path="res://.godot/imported/placeholder crosshair.png-9869f08bdac45a2b82593a981ed9a6ee.ctex"
+uid="uid://b05c6lrhsfjdu"
+path="res://.godot/imported/pew.png-68ba9a2e2aa12f22c924117f96c6d152.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder crosshair.png"
-dest_files=["res://.godot/imported/placeholder crosshair.png-9869f08bdac45a2b82593a981ed9a6ee.ctex"]
+source_file="res://assets/gun/pew.png"
+dest_files=["res://.godot/imported/pew.png-68ba9a2e2aa12f22c924117f96c6d152.ctex"]
 
 [params]
 

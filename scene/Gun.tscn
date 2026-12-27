@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3ea6276xk2qe" path="res://scripts/gun.gd" id="1_ju8ls"]
 [ext_resource type="PackedScene" uid="uid://di43iyfngdsyy" path="res://scene/bullet.tscn" id="2_jog2n"]
-[ext_resource type="Texture2D" uid="uid://cl0wf6nhdb68o" path="res://assets/gun_pistol.png" id="3_cpxhr"]
+[ext_resource type="Texture2D" uid="uid://h04jw7p38om7" path="res://assets/gun/pistol_idle.png" id="3_cpxhr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h5mb1"]
 animations = [{
